@@ -1,0 +1,29 @@
+---
+title: Sportz Real-Time App
+excerpt: Real-time sports experience powered by WebSockets and event-driven backend processing.
+outcome: Achieved fast, live data delivery with robust authentication and scalable event handling.
+---
+
+## Challenge
+
+Polling-based updates made live matches feel delayed and fragmented, especially under high fan activity.
+
+## Approach
+
+Sportz was built around live event streams and state synchronization.
+
+- WebSocket channels pushed updates instantly to connected clients.
+- Event producers and consumers handled score updates and match moments.
+- JWT-based auth with refresh token rotation secured sessions.
+- Caching and pub/sub patterns reduced pressure on core services.
+
+## Architecture Decisions
+
+- Separation between event ingestion and user-facing socket broadcasting.
+- Stateless API layer for easier horizontal scaling.
+- Token lifecycle design for secure long-lived sessions.
+- Structured event schema to keep frontend updates predictable.
+
+## Product Impact
+
+Users received near-instant updates, improving engagement and retention for live match sessions while keeping infrastructure stable under burst traffic.

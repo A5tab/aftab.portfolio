@@ -1,0 +1,31 @@
+---
+title: Lessonix
+excerpt: AI-powered learning platform designed to personalize progression, automate assessment, and scale safely.
+outcome: Built a scalable AI learning platform architecture that supports personalized experiences and secure code execution.
+---
+
+## Challenge
+
+Learners progress at different speeds, but many platforms still ship one-size-fits-all lessons and static quizzes. This creates poor retention and low confidence for students who need adaptive pacing.
+
+## Approach
+
+Lessonix was designed as a service-oriented system where each core capability could evolve independently.
+
+- A transcription and ingestion service normalized raw lecture assets.
+- An NLP + embedding pipeline mapped key concepts to learner profiles.
+- A quiz generation service produced adaptive assessments with rubric-based grading.
+- A sandboxed Docker execution service allowed safe code evaluation.
+
+## Architecture Decisions
+
+I prioritized reliability and horizontal scaling over monolithic speed.
+
+- **Microservices split by domain**: ingestion, recommendation, assessment, execution.
+- **Async event channels** to avoid blocking user flows during heavy inference jobs.
+- **Versioned AI prompts and grading rubrics** for repeatable outcomes.
+- **Observability hooks** for queue lag, grading latency, and model response quality.
+
+## Product Impact
+
+The system produced a stronger learning feedback loop: learners received context-aware quizzes, educators saw clear grading signals, and engineering teams could iterate each AI module without high coupling.
